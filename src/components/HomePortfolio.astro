@@ -1,0 +1,264 @@
+---
+const projects = [
+  {
+    category: "Podcast",
+    title: "B2B Marketing Leadership Series",
+    image: "/home-assets/portfolio-b2b-marketing-leadership-series.jpg",
+    imagePosition: "center",
+    featured: true,
+  },
+  {
+    category: "Social clip",
+    title: "Product Launch Campaign",
+    image: "/home-assets/portfolio-product-launch-campaign.jpg",
+    imagePosition: "center top",
+  },
+  {
+    category: "Explainer",
+    title: "Platform Walkthrough Series",
+    image: "/home-assets/portfolio-platform-walkthrough-series.jpg",
+    imagePosition: "center",
+  },
+  {
+    category: "Customer testimonial",
+    title: "Enterprise Case Study",
+    image: "/home-assets/portfolio-enterprise-case-study.jpg",
+    imagePosition: "center top",
+  },
+  {
+    category: "Event recap",
+    title: "Annual Conference Sizzle",
+    image: "/home-assets/portfolio-annual-conference-sizzle.jpg",
+    imagePosition: "center",
+  },
+];
+---
+
+<section class="portfolio" aria-labelledby="portfolio-title">
+  <div class="portfolio__inner">
+    <header class="portfolio__header">
+      <div>
+        <p class="portfolio__eyebrow" data-reveal>
+          <span></span>
+          Portfolio
+        </p>
+
+        <h2 id="portfolio-title" data-reveal style="--reveal-delay: 120ms;">
+          Our work
+        </h2>
+      </div>
+
+      <p class="portfolio__intro" data-reveal style="--reveal-delay: 180ms;">
+        A sample of what we have produced for marketing teams across every format.
+      </p>
+    </header>
+
+    <div class="portfolio__grid" data-reveal style="--reveal-delay: 240ms;">
+      {
+        projects.map((project, index) => (
+          <article
+            class={`portfolio-card ${project.featured ? "portfolio-card--featured" : ""}`}
+            data-portfolio-card
+            data-portfolio-index={index + 1}
+          >
+            {project.image ? (
+              <img
+                src={project.image}
+                alt=""
+                loading="lazy"
+                style={`object-position: ${project.imagePosition};`}
+              />
+            ) : (
+              <div class="portfolio-card__placeholder" aria-hidden="true"></div>
+            )}
+
+            <div class="portfolio-card__content">
+              <p>{project.category}</p>
+              <h3>{project.title}</h3>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio {
+    padding: 122px 0 128px;
+    background: #f5f4f0;
+    color: var(--dark);
+  }
+
+  .portfolio__inner {
+    width: min(calc(100% - var(--page-padding)), 1280px);
+    margin: 0 auto;
+  }
+
+  .portfolio__header {
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 420px);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .portfolio__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(3, 8, 6, 0.64);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .portfolio__eyebrow span {
+    width: 16px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: rgba(3, 8, 6, 0.7);
+  }
+
+  .portfolio h2 {
+    margin-top: 34px;
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: clamp(58px, 6vw, 86px);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+  }
+
+  .portfolio__intro {
+    max-width: 410px;
+    padding-top: 58px;
+    color: rgba(3, 8, 6, 0.72);
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+
+  .portfolio__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 126px;
+  }
+
+  .portfolio-card {
+    position: relative;
+    isolation: isolate;
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #111;
+    box-shadow: 0 18px 28px rgba(3, 8, 6, 0.14);
+  }
+
+  .portfolio-card--featured {
+    grid-column: span 2;
+  }
+
+  .portfolio-card::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(3, 8, 6, 0) 44%, rgba(3, 8, 6, 0.86) 100%),
+      linear-gradient(0deg, rgba(3, 8, 6, 0.1), rgba(3, 8, 6, 0.1));
+    content: "";
+    pointer-events: none;
+  }
+
+  .portfolio-card img,
+  .portfolio-card__placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .portfolio-card__placeholder {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(153, 255, 204, 0.16), transparent 28%),
+      linear-gradient(135deg, #26332f 0%, #111816 46%, #050706 100%);
+  }
+
+  .portfolio-card:hover img,
+  .portfolio-card:hover .portfolio-card__placeholder {
+    transform: scale(1.035);
+  }
+
+  .portfolio-card__content {
+    position: absolute;
+    inset: auto 24px 26px;
+    z-index: 2;
+    color: var(--cream);
+  }
+
+  .portfolio-card__content p {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .portfolio-card__content h3 {
+    margin-top: 14px;
+    color: var(--cream);
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 2vw, 30px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 900px) {
+    .portfolio__header {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .portfolio__intro {
+      padding-top: 0;
+    }
+
+    .portfolio__grid {
+      grid-template-columns: 1fr;
+      margin-top: 72px;
+    }
+
+    .portfolio-card,
+    .portfolio-card--featured {
+      grid-column: auto;
+      min-height: 420px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .portfolio {
+      padding: 84px 0 88px;
+    }
+
+    .portfolio__inner {
+      width: min(calc(100% - 32px), 520px);
+    }
+
+    .portfolio h2 {
+      font-size: clamp(48px, 15vw, 64px);
+    }
+
+    .portfolio__intro {
+      font-size: 19px;
+    }
+
+    .portfolio-card {
+      min-height: 360px;
+    }
+  }
+</style>

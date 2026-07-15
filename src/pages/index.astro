@@ -1,17 +1,30 @@
 ---
-
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HomeHero from "../components/HomeHero.astro";
+import HomeWhatWeProduce from "../components/HomeWhatWeProduce.astro";
+import HomeVideoVoid from "../components/HomeVideoVoid.astro";
+import HomeModelStack from "../components/HomeModelStack.astro";
+import HomeSingleTestimonial from "../components/HomeSingleTestimonial.astro";
+import HomeWhyHatch from "../components/HomeWhyHatch.astro";
+import HomeByTheNumbers from "../components/HomeByTheNumbers.astro";
+import HomePortfolio from "../components/HomePortfolio.astro";
+import HomeFinalCta from "../components/HomeFinalCta.astro";
+import HomeFooter from "../components/HomeFooter.astro";
+import lenisHomeScriptUrl from "../scripts/lenis-home.js?url";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Home | Hatch">
+  <main>
+    <HomeHero />
+    <HomeWhatWeProduce />
+    <HomeVideoVoid />
+    <HomeModelStack />
+    <HomeSingleTestimonial />
+    <HomeWhyHatch />
+    <HomeByTheNumbers />
+    <HomePortfolio />
+    <HomeFinalCta />
+    <HomeFooter />
+  </main>
+  <script type="module" src={lenisHomeScriptUrl}></script>
+</BaseLayout>

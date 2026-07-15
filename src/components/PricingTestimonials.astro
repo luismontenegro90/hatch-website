@@ -1,0 +1,535 @@
+---
+import "swiper/css";
+
+const testimonials = [
+  {
+    _id: "testimonial-varia-makagonova",
+    slug: "varia-makagonova-contentstack",
+    name: "Varia Makagonova",
+    role: "VP of Customer Marketing",
+    company: "Contentstack",
+    initials: "VM",
+    quote:
+      "I could not be happier with Hatch. Working with Hatch has saved me 15 hours a week in editing time, and I can honestly say our podcast would not exist without them. I would recommend Hatch to anyone, without hesitation and I do.",
+    size: "is-medium",
+  },
+  {
+    _id: "testimonial-sam-kuehnle",
+    slug: "sam-kuehnle-loxo",
+    name: "Sam Kuehnle",
+    role: "VP of Marketing",
+    company: "Loxo",
+    initials: "SK",
+    quote:
+      "Hatch is one of a few organizations I truly enjoy working with. Working with them has removed any stress I had about our podcast. All we have to do is record, and from there I know it's in great hands. The production quality the Hatch team achieves on our recordings is next level.",
+    size: "is-large",
+  },
+  {
+    _id: "testimonial-kyle-harrison",
+    slug: "kyle-harrison-contrary-capital",
+    name: "Kyle Harrison",
+    role: "General Partner",
+    company: "Contrary Capital",
+    initials: "KH",
+    quote:
+      "Hatch is a great resource to quickly put together a killer show. On top of the execution, they're a helpful brainstorm partner.",
+    size: "is-medium",
+  },
+  {
+    _id: "testimonial-dave-gerhardt",
+    slug: "dave-gerhardt-exit-five",
+    name: "Dave Gerhardt",
+    role: "Founder",
+    company: "Exit Five",
+    initials: "DG",
+    quote:
+      "Hatch has the highest ROI of any channel, agency, or vendor we use. They have been my biggest weapon over the last two years and help us publish consistently without burning out our team.",
+    size: "is-large",
+  },
+  {
+    _id: "testimonial-maya-patel",
+    slug: "maya-patel-series-b-saas",
+    name: "Maya Patel",
+    role: "Head of Content",
+    company: "Series B SaaS",
+    initials: "MP",
+    quote:
+      "The Hatch team makes video feel operationally calm. We can plan, ship, and improve without rebuilding the process every month.",
+    size: "is-small",
+  },
+];
+---
+
+<section class="testimonials section-light" aria-labelledby="testimonials-title" data-testimonials-section>
+  <div class="testimonials-header">
+    <div class="eyebrow" data-reveal>
+      <span></span>
+      Client feedback
+    </div>
+
+    <h2 id="testimonials-title" data-reveal style="--reveal-delay: 120ms;">
+      What our clients say
+    </h2>
+  </div>
+
+  <div class="testimonials-carousel swiper" data-testimonials-swiper data-reveal style="--reveal-delay: 220ms;">
+    <div class="swiper-wrapper testimonials-track">
+      {
+        testimonials.map((testimonial) => (
+          <div class={`swiper-slide testimonial-slide ${testimonial.size}`}>
+            <article
+              id={testimonial._id}
+              class="testimonial-card"
+              data-testimonial-card
+              data-sanity-id={testimonial._id}
+              data-testimonial-slug={testimonial.slug}
+            >
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" aria-hidden="true">{testimonial.initials}</div>
+                <div>
+                  <h3>{testimonial.name}</h3>
+                  <p>{testimonial.role}, {testimonial.company}</p>
+                </div>
+              </div>
+
+              <blockquote>
+                “{testimonial.quote}”
+              </blockquote>
+            </article>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import Swiper from "swiper";
+  import { Autoplay } from "swiper/modules";
+
+  const initTestimonialsCarousel = () => {
+    const carousels = document.querySelectorAll("[data-testimonials-swiper]");
+
+    carousels.forEach((carousel) => {
+      if (!(carousel instanceof HTMLElement) || carousel.dataset.swiperReady === "true") {
+        return;
+      }
+
+      carousel.dataset.swiperReady = "true";
+
+      const swiper = new Swiper(carousel, {
+        modules: [Autoplay],
+        loop: true,
+        loopAdditionalSlides: 2,
+        centeredSlides: true,
+        slidesPerView: "auto",
+        spaceBetween: 24,
+        speed: 1100,
+        grabCursor: true,
+        autoplay: {
+          delay: 3200,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: false,
+        },
+        breakpoints: {
+          720: {
+            spaceBetween: 28,
+          },
+          1100: {
+            spaceBetween: 32,
+          },
+        },
+      });
+
+      const cards = carousel.querySelectorAll("[data-testimonial-card]");
+
+      cards.forEach((card) => {
+        card.addEventListener("mouseenter", () => swiper.autoplay.stop());
+        card.addEventListener("mouseleave", () => swiper.autoplay.start());
+        card.addEventListener("focusin", () => swiper.autoplay.stop());
+        card.addEventListener("focusout", () => swiper.autoplay.start());
+      });
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTestimonialsCarousel, { once: true });
+  } else {
+    initTestimonialsCarousel();
+  }
+</script>
+
+<style>
+  .testimonials {
+    position: relative;
+    overflow: hidden;
+    padding: 120px 0 108px;
+    background: var(--cream);
+  }
+
+  .testimonials::before {
+    content: "HATCH HATCH HATCH";
+    position: absolute;
+    inset: -34px -8vw auto;
+    color: rgba(2, 4, 3, 0.018);
+    font-family: var(--font-heading);
+    font-size: clamp(140px, 18vw, 260px);
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .testimonials-header {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    width: min(calc(100% - var(--page-padding)), var(--container));
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .eyebrow span {
+    width: 16px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--muted-dark);
+  }
+
+  h2 {
+    margin-top: 34px;
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: clamp(52px, 6vw, 76px);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .testimonials-carousel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin-top: 142px;
+    overflow: visible;
+  }
+
+  .testimonials-track {
+    align-items: center;
+  }
+
+  .testimonial-slide {
+    display: flex;
+    width: min(78vw, 402px);
+    height: auto;
+    align-items: center;
+  }
+
+  .testimonial-slide.is-small {
+    width: min(74vw, 376px);
+  }
+
+  .testimonial-slide.is-large {
+    width: min(82vw, 430px);
+  }
+
+  .testimonial-card {
+    display: grid;
+    width: 100%;
+    min-height: 292px;
+    padding: 30px 32px 34px;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--panel);
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+    transition:
+      background-color 280ms ease,
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .testimonial-slide.is-small .testimonial-card {
+    min-height: 278px;
+  }
+
+  .testimonial-slide.is-large .testimonial-card {
+    min-height: 426px;
+  }
+
+  .testimonial-card:hover,
+  .testimonial-card:focus-within {
+    background: #081d15;
+    transform: translateY(-6px);
+  }
+
+  .testimonial-author {
+    display: grid;
+    justify-items: center;
+  }
+
+  .testimonial-avatar {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    place-items: center;
+    border: 3px solid var(--green);
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 32% 25%, rgba(255, 255, 255, 0.74), transparent 0 22%, transparent),
+      linear-gradient(135deg, #f0d2bc, #2b7a66 58%, #90fac4);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  h3 {
+    margin-top: 14px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .testimonial-author p {
+    margin-top: 5px;
+    color: rgba(255, 255, 255, 0.88);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  blockquote {
+    max-width: 342px;
+    margin-top: 30px;
+    color: rgba(255, 255, 255, 0.94);
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+
+  .testimonial-slide.is-small blockquote {
+    font-size: 18px;
+  }
+
+  .testimonial-slide.is-large blockquote {
+    font-size: 19px;
+  }
+
+  @media (max-width: 900px) {
+    .testimonials {
+      padding: 94px 0 88px;
+    }
+
+    .testimonials-carousel {
+      margin-top: 86px;
+    }
+
+    .testimonial-slide,
+    .testimonial-slide.is-small,
+    .testimonial-slide.is-large {
+      width: min(82vw, 390px);
+    }
+
+    .testimonial-card,
+    .testimonial-slide.is-small .testimonial-card,
+    .testimonial-slide.is-large .testimonial-card {
+      min-height: 348px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .testimonials {
+      padding: 82px 0 76px;
+    }
+
+    h2 {
+      margin-top: 26px;
+      font-size: clamp(44px, 14vw, 58px);
+    }
+
+    .testimonials-carousel {
+      margin-top: 64px;
+    }
+
+    .testimonial-slide,
+    .testimonial-slide.is-small,
+    .testimonial-slide.is-large {
+      width: min(86vw, 336px);
+    }
+
+    .testimonial-card,
+    .testimonial-slide.is-small .testimonial-card,
+    .testimonial-slide.is-large .testimonial-card {
+      min-height: 374px;
+      padding: 28px 24px 30px;
+    }
+
+    blockquote,
+    .testimonial-slide.is-small blockquote,
+    .testimonial-slide.is-large blockquote {
+      font-size: 17px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .testimonial-card {
+      transition: none;
+    }
+  }
+
+  :global(.testimonials .testimonials-track) {
+    align-items: center;
+  }
+
+  :global(.testimonials .testimonial-slide) {
+    display: flex;
+    width: min(78vw, 402px);
+    height: auto;
+    align-items: center;
+  }
+
+  :global(.testimonials .testimonial-slide.is-small) {
+    width: min(74vw, 376px);
+  }
+
+  :global(.testimonials .testimonial-slide.is-large) {
+    width: min(82vw, 430px);
+  }
+
+  :global(.testimonials .testimonial-card) {
+    display: grid;
+    width: 100%;
+    min-height: 292px;
+    padding: 30px 32px 34px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--panel);
+    color: #fff;
+    text-align: center;
+  }
+
+  :global(.testimonials .testimonial-slide.is-small .testimonial-card) {
+    min-height: 278px;
+  }
+
+  :global(.testimonials .testimonial-slide.is-large .testimonial-card) {
+    min-height: 426px;
+  }
+
+  :global(.testimonials .testimonial-author) {
+    display: grid;
+    justify-items: center;
+  }
+
+  :global(.testimonials .testimonial-avatar) {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    place-items: center;
+    border: 3px solid var(--green);
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 32% 25%, rgba(255, 255, 255, 0.74), transparent 0 22%, transparent),
+      linear-gradient(135deg, #f0d2bc, #2b7a66 58%, #90fac4);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  :global(.testimonials .testimonial-author h3) {
+    margin-top: 14px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  :global(.testimonials .testimonial-author p) {
+    margin-top: 5px;
+    color: rgba(255, 255, 255, 0.88);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  :global(.testimonials .testimonial-card blockquote) {
+    max-width: 342px;
+    margin-top: 28px;
+    color: rgba(255, 255, 255, 0.94);
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  :global(.testimonials .testimonial-slide.is-small blockquote) {
+    font-size: 18px;
+  }
+
+  :global(.testimonials .testimonial-slide.is-large blockquote) {
+    font-size: 19px;
+  }
+
+  @media (max-width: 900px) {
+    :global(.testimonials .testimonial-slide),
+    :global(.testimonials .testimonial-slide.is-small),
+    :global(.testimonials .testimonial-slide.is-large) {
+      width: min(82vw, 390px);
+    }
+
+    :global(.testimonials .testimonial-card),
+    :global(.testimonials .testimonial-slide.is-small .testimonial-card),
+    :global(.testimonials .testimonial-slide.is-large .testimonial-card) {
+      min-height: 348px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    :global(.testimonials .testimonial-slide),
+    :global(.testimonials .testimonial-slide.is-small),
+    :global(.testimonials .testimonial-slide.is-large) {
+      width: min(86vw, 336px);
+    }
+
+    :global(.testimonials .testimonial-card),
+    :global(.testimonials .testimonial-slide.is-small .testimonial-card),
+    :global(.testimonials .testimonial-slide.is-large .testimonial-card) {
+      min-height: 374px;
+      padding: 28px 24px 30px;
+    }
+
+    :global(.testimonials .testimonial-card blockquote),
+    :global(.testimonials .testimonial-slide.is-small blockquote),
+    :global(.testimonials .testimonial-slide.is-large blockquote) {
+      font-size: 17px;
+    }
+  }
+</style>

@@ -1,0 +1,374 @@
+---
+import Button from "./Button.astro";
+
+const columns = [
+  {
+    key: "hatch",
+    label: "Hatch",
+    description: "One team, every format, one monthly retainer.",
+  },
+  {
+    key: "agencies",
+    label: "VS. Traditional agencies",
+    description:
+      "Traditional agencies want to own your strategy. Hatch follows your lead. Your direction, our execution.",
+  },
+  {
+    key: "freelancers",
+    label: "VS. Freelancers",
+    description:
+      "Freelancers make you the project manager. Hatch is a full team with built-in redundancy and zero management overhead.",
+  },
+  {
+    key: "inHouse",
+    label: "VS. Hiring in-house",
+    description:
+      "Hiring takes months and locks in headcount. Hatch is operational in two weeks with the flexibility to scale up or down.",
+  },
+];
+
+const rows = [
+  {
+    label: "Cost",
+    values: { hatch: "yes", agencies: "no", freelancers: "neutral", inHouse: "neutral" },
+  },
+  {
+    label: "Speed to Start",
+    values: { hatch: "yes", agencies: "no", freelancers: "no", inHouse: "neutral" },
+  },
+  {
+    label: "Strategic Fit",
+    values: { hatch: "yes", agencies: "no", freelancers: "no", inHouse: "no" },
+  },
+  {
+    label: "Format Range",
+    values: { hatch: "yes", agencies: "no", freelancers: "no", inHouse: "no" },
+  },
+  {
+    label: "Scalability",
+    values: { hatch: "yes", agencies: "no", freelancers: "no", inHouse: "no" },
+  },
+  {
+    label: "Quality Control",
+    values: { hatch: "yes", agencies: "neutral", freelancers: "no", inHouse: "no" },
+  },
+];
+
+const iconFor = {
+  yes: "/home-assets/why-hatch-check-circle-unified.svg",
+  neutral: "/home-assets/why-hatch-check-circle-unified.svg",
+  no: "/home-assets/why-hatch-x-circle.svg",
+};
+---
+
+<section class="why-hatch" aria-labelledby="why-hatch-title">
+  <div class="why-hatch__inner">
+    <header class="why-hatch__header">
+      <p class="why-hatch__eyebrow" data-reveal>
+        <span></span>
+        Why hatch
+      </p>
+
+      <h2 id="why-hatch-title" data-reveal style="--reveal-delay: 120ms;">
+        Why teams choose
+        <img src="/home-assets/why-hatch-wordmark.svg" alt="Hatch" loading="lazy" />
+      </h2>
+    </header>
+
+    <div class="comparison" data-reveal style="--reveal-delay: 220ms;">
+      <div class="comparison__grid comparison__grid--head">
+        <div class="comparison__stub" aria-hidden="true"></div>
+
+        {
+          columns.map((column) => (
+            <div class={`comparison__column-head comparison__column-head--${column.key}`}>
+              {column.key === "hatch" ? (
+                <img src="/hatch-logo.svg" alt="Hatch" loading="lazy" />
+              ) : (
+                <h3>{column.label}</h3>
+              )}
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="comparison__grid comparison__grid--position">
+        <h3 class="comparison__row-title">Position</h3>
+
+        {
+          columns.map((column) => (
+            <p class={`comparison__description comparison__description--${column.key}`}>
+              {column.description}
+            </p>
+          ))
+        }
+      </div>
+
+      {
+        rows.map((row) => (
+          <div class="comparison__grid comparison__grid--row">
+            <h3 class="comparison__row-title">{row.label}</h3>
+
+            {
+              columns.map((column) => {
+                const status = row.values[column.key];
+
+                return (
+                  <div class={`comparison__status comparison__status--${column.key}`}>
+                    <img
+                      class={`comparison__icon comparison__icon--${status}`}
+                      src={iconFor[status]}
+                      alt={status === "no" ? "Not included" : "Included"}
+                      loading="lazy"
+                    />
+                  </div>
+                );
+              })
+            }
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="why-hatch__cta" data-reveal style="--reveal-delay: 320ms;">
+      <Button href="/contact-us">Book a scoping call</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-hatch {
+    padding: 118px 0 104px;
+    background: #f5f4f0;
+    color: var(--dark);
+  }
+
+  .why-hatch__inner {
+    width: min(calc(100% - var(--page-padding)), 1280px);
+    margin: 0 auto;
+  }
+
+  .why-hatch__header {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .why-hatch__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(3, 8, 6, 0.64);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .why-hatch__eyebrow span {
+    width: 16px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: rgba(3, 8, 6, 0.7);
+  }
+
+  .why-hatch h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 34px;
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: clamp(52px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .why-hatch h2 img {
+    width: clamp(170px, 17vw, 244px);
+    height: auto;
+    transform: translateY(4px);
+  }
+
+  .comparison {
+    --stub-width: 248px;
+    --hatch-width: 256px;
+    --competitor-width: 1fr;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-top: 124px;
+  }
+
+  .comparison::before {
+    position: absolute;
+    top: -86px;
+    bottom: -72px;
+    left: calc(var(--stub-width) + 8px);
+    width: var(--hatch-width);
+    border-radius: 8px;
+    background: #000;
+    box-shadow: 0 12px 24px rgba(3, 8, 6, 0.24);
+    content: "";
+    pointer-events: none;
+  }
+
+  .comparison__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: var(--stub-width) var(--hatch-width) repeat(3, minmax(0, var(--competitor-width)));
+    align-items: center;
+  }
+
+  .comparison__grid--head {
+    min-height: 112px;
+  }
+
+  .comparison__grid--position,
+  .comparison__grid--row {
+    border-top: 1px solid rgba(3, 8, 6, 0.18);
+  }
+
+  .comparison__grid--position {
+    min-height: 188px;
+  }
+
+  .comparison__grid--row {
+    min-height: 92px;
+  }
+
+  .comparison__column-head {
+    display: grid;
+    min-height: 112px;
+    place-items: center;
+    padding: 22px 34px;
+    text-align: center;
+  }
+
+  .comparison__column-head--hatch img {
+    width: 118px;
+    height: auto;
+    filter: none;
+  }
+
+  .comparison__column-head h3,
+  .comparison__row-title {
+    color: rgba(3, 8, 6, 0.74);
+    font-family: var(--font-body);
+    letter-spacing: 0;
+  }
+
+  .comparison__column-head h3 {
+    max-width: 214px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .comparison__row-title {
+    padding: 22px 0 22px 24px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .comparison__description {
+    max-width: 248px;
+    margin: 0 auto;
+    padding: 24px 22px;
+    color: rgba(3, 8, 6, 0.72);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.46;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  .comparison__description--hatch {
+    max-width: 218px;
+    padding: 24px;
+    color: rgba(245, 242, 234, 0.92);
+  }
+
+  .comparison__status {
+    display: grid;
+    min-height: 92px;
+    padding: 20px 0;
+    place-items: center;
+  }
+
+  .comparison__icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .comparison__icon--neutral {
+    filter: grayscale(1) brightness(0.48);
+    opacity: 0.9;
+  }
+
+  .comparison__status--hatch .comparison__icon--yes {
+    filter: invert(86%) sepia(36%) saturate(573%) hue-rotate(91deg) brightness(106%) contrast(104%);
+  }
+
+  .why-hatch__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 112px;
+  }
+
+  @media (max-width: 1080px) {
+    .comparison {
+      overflow-x: auto;
+      padding: 90px 0 80px;
+    }
+
+    .comparison::before {
+      top: 4px;
+      bottom: 4px;
+    }
+
+    .comparison__grid {
+      min-width: 1120px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .why-hatch {
+      padding: 84px 0 88px;
+    }
+
+    .why-hatch__inner {
+      width: min(calc(100% - 32px), 520px);
+    }
+
+    .why-hatch h2 {
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: clamp(42px, 12vw, 56px);
+    }
+
+    .why-hatch h2 img {
+      width: min(58vw, 210px);
+    }
+
+    .comparison {
+      margin-top: 72px;
+    }
+
+    .comparison__icon {
+      width: clamp(22px, 6vw, 26px);
+      height: clamp(22px, 6vw, 26px);
+    }
+
+    .why-hatch__cta {
+      margin-top: 64px;
+    }
+  }
+</style>

@@ -1,0 +1,183 @@
+---
+const cards = [
+  {
+    title: "Recurring",
+    subtitle: "Built once. Runs forever.",
+    copy: "Most Hatch clients run an ongoing content program and a steady stream of new projects. Both move through the same system without blocking each other.",
+  },
+  {
+    title: "New request",
+    subtitle: "Briefed once. Scoped fast.",
+    copy: "New formats, one-off projects, product launches, events, and campaign pushes move through the same system as everything else. Neither blocks the other.",
+  },
+];
+---
+
+<section class="recurring section-light" aria-labelledby="recurring-title">
+  <div class="recurring-inner">
+    <div class="recurring-header">
+      <h2 id="recurring-title" data-reveal>
+        Recurring and one-<br />
+        offs <strong class="heading-strong">in parallel</strong>
+      </h2>
+
+      <p data-reveal style="--reveal-delay: 120ms;">
+        Most Hatch clients run an ongoing content program and a steady stream of new
+        projects. Both move through the same system without blocking each other.
+      </p>
+    </div>
+
+    <div class="recurring-grid">
+      {
+        cards.map((card, index) => (
+          <article class="recurring-card" data-reveal style={`--reveal-delay: ${220 + index * 120}ms;`}>
+            <h3>{card.title}</h3>
+            <p class="card-subtitle">{card.subtitle}</p>
+            <p class="card-copy">{card.copy}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .recurring {
+    padding: 118px 0 132px;
+    background: var(--cream);
+  }
+
+  .recurring-inner {
+    width: min(calc(100% - var(--page-padding)), var(--container));
+    margin: 0 auto;
+  }
+
+  .recurring-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 445px);
+    gap: 72px;
+    align-items: start;
+  }
+
+  h2 {
+    max-width: 620px;
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: clamp(56px, 6vw, 78px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .heading-strong {
+    font-weight: 700;
+  }
+
+  .recurring-header > p {
+    margin-top: 2px;
+    color: var(--muted-dark);
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .recurring-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 138px;
+  }
+
+  .recurring-card {
+    min-height: 360px;
+    padding: 40px 32px 34px;
+    border: 1px solid rgba(2, 4, 3, 0.18);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.34);
+  }
+
+  h3 {
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .card-subtitle {
+    margin-top: 34px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(2, 4, 3, 0.18);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .card-copy {
+    margin-top: 80px;
+    max-width: 520px;
+    color: var(--muted-dark);
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 980px) {
+    .recurring {
+      padding: 88px 0 96px;
+    }
+
+    .recurring-header {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .recurring-header > p {
+      max-width: 620px;
+    }
+
+    .recurring-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 72px;
+    }
+
+    .recurring-card {
+      min-height: auto;
+    }
+
+    .card-copy {
+      margin-top: 52px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    h2 {
+      font-size: clamp(42px, 13vw, 58px);
+    }
+
+    h3 {
+      font-size: 42px;
+    }
+
+    .recurring-card {
+      padding: 32px 22px 28px;
+    }
+
+    .card-subtitle {
+      font-size: 21px;
+    }
+
+    .card-copy {
+      font-size: 16px;
+    }
+  }
+</style>

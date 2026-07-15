@@ -1,0 +1,578 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const spacingScale = [
+  { name: "Small", token: "32px", description: "Compact vertical rhythm between related content." },
+  { name: "Medium", token: "72px", description: "Default section interior spacing for editorial blocks." },
+  { name: "Large", token: "120px", description: "Primary separation between major home sections." },
+];
+---
+
+<BaseLayout title="Design System | Hatch">
+  <main class="design-system">
+    <section class="ds-hero">
+      <div class="ds-container">
+        <p class="ds-eyebrow"><span></span> Client-first design system</p>
+        <h1>Hatch visual foundations.</h1>
+        <p>
+          A focused reference for typography, body copy, lists, CTAs, interaction states,
+          and spacing rhythm across the Hatch website.
+        </p>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <div class="ds-container">
+        <div class="ds-section-header">
+          <p>Typography</p>
+          <h2>Heading scale</h2>
+        </div>
+
+        <div class="type-stack">
+          <article class="type-row">
+            <span>H1</span>
+            <h1 class="type-h1">Your video agency of record.</h1>
+          </article>
+          <article class="type-row">
+            <span>H2</span>
+            <h2 class="type-h2">Every format. Every platform.</h2>
+          </article>
+          <article class="type-row">
+            <span>H3</span>
+            <h3 class="type-h3">Production and expertise.</h3>
+          </article>
+          <article class="type-row">
+            <span>H4</span>
+            <h4 class="type-h4">One team, all formats</h4>
+          </article>
+          <article class="type-row">
+            <span>H5</span>
+            <h5 class="type-h5">Client feedback</h5>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <div class="ds-container ds-two-column">
+        <div class="ds-section-header">
+          <p>Body copy</p>
+          <h2>Paragraph styles</h2>
+        </div>
+
+        <div class="paragraph-grid">
+          <article>
+            <h3>Regular</h3>
+            <p class="copy-regular">
+              Hatch gives marketing teams one production system for every video format,
+              every platform, and every campaign rhythm.
+            </p>
+          </article>
+          <article>
+            <h3>Medium</h3>
+            <p class="copy-medium">
+              Use this style when body text needs more presence without becoming a heading.
+            </p>
+          </article>
+          <article>
+            <h3>Large</h3>
+            <p class="copy-large">
+              Large body copy works best for short strategic statements and intro paragraphs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <div class="ds-container ds-two-column">
+        <div class="ds-section-header">
+          <p>Lists</p>
+          <h2>Bullet points</h2>
+        </div>
+
+        <div class="list-panel">
+          <ul>
+            <li>One dedicated production team</li>
+            <li>Every video format in one retainer</li>
+            <li>Platform-ready assets for every channel</li>
+            <li>Clear cadence, scope, and delivery rhythm</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <div class="ds-container">
+        <div class="ds-section-header">
+          <p>Components</p>
+          <h2>CTA buttons</h2>
+        </div>
+
+        <div class="button-system">
+          <article>
+            <h3>Main</h3>
+            <a class="ds-button ds-button--main" href="#">Book a scoping call</a>
+            <a class="ds-button ds-button--main is-hover" href="#">Hover</a>
+          </article>
+          <article>
+            <h3>Secondary</h3>
+            <a class="ds-button ds-button--secondary" href="#">See our work</a>
+            <a class="ds-button ds-button--secondary is-hover" href="#">Hover</a>
+          </article>
+          <article>
+            <h3>With icon</h3>
+            <a class="ds-button ds-button--main ds-button--icon" href="#">
+              <span>Book a call</span>
+            </a>
+            <a class="ds-button ds-button--main ds-button--icon is-active" href="#">
+              <span>Pressed</span>
+            </a>
+          </article>
+          <article>
+            <h3>Outlined</h3>
+            <a class="ds-button ds-button--outlined" href="#">Explore cases</a>
+            <a class="ds-button ds-button--outlined is-disabled" aria-disabled="true">Disabled</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section ds-section--last">
+      <div class="ds-container">
+        <div class="ds-section-header">
+          <p>Spacing</p>
+          <h2>Section rhythm</h2>
+        </div>
+
+        <div class="spacing-grid">
+          {
+            spacingScale.map((space) => (
+              <article>
+                <div class="spacing-card__bar" style={`--space-size: ${space.token};`}></div>
+                <h3>{space.name}</h3>
+                <strong>{space.token}</strong>
+                <p>{space.description}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="spacing-demo" aria-label="Horizontal spacing examples">
+          <span>Horizontal small</span>
+          <span>Horizontal medium</span>
+          <span>Horizontal large</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .design-system {
+    background: #f5f4f0;
+    color: var(--dark);
+  }
+
+  .ds-container {
+    width: min(calc(100% - var(--page-padding)), var(--container));
+    margin: 0 auto;
+  }
+
+  .ds-hero {
+    padding: 120px 0 92px;
+    background: var(--dark);
+    color: var(--cream);
+  }
+
+  .ds-hero .ds-container {
+    display: grid;
+    justify-items: start;
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+  .ds-eyebrow,
+  .ds-section-header p {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted-dark);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .ds-eyebrow {
+    color: var(--green);
+  }
+
+  .ds-eyebrow span,
+  .ds-section-header p::before {
+    width: 16px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+    content: "";
+  }
+
+  .ds-hero h1 {
+    max-width: 880px;
+    margin-top: 28px;
+    color: var(--cream);
+    font-family: var(--font-heading);
+    font-size: clamp(56px, 7vw, 96px);
+    font-weight: 500;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .ds-hero p:last-child {
+    max-width: 720px;
+    margin-top: 28px;
+    color: rgba(245, 244, 240, 0.78);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .ds-section {
+    padding: 96px 0;
+    border-bottom: 1px solid rgba(3, 8, 6, 0.12);
+  }
+
+  .ds-section--last {
+    border-bottom: 0;
+  }
+
+  .ds-section-header {
+    display: grid;
+    gap: 22px;
+    margin-bottom: 48px;
+  }
+
+  .ds-section-header h2 {
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: clamp(44px, 5vw, 64px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .type-stack {
+    display: grid;
+    border-top: 1px solid rgba(3, 8, 6, 0.14);
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 32px;
+    align-items: baseline;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(3, 8, 6, 0.14);
+  }
+
+  .type-row > span {
+    color: var(--muted-dark);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .type-row :is(h1, h2, h3, h4, h5) {
+    margin: 0;
+    color: var(--dark);
+    font-family: var(--font-heading);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .type-h1 {
+    font-size: clamp(54px, 7vw, 96px);
+    font-weight: 500;
+  }
+
+  .type-h2 {
+    font-size: clamp(44px, 5vw, 64px);
+    font-weight: 500;
+  }
+
+  .type-h3 {
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 500;
+  }
+
+  .type-h4 {
+    font-size: clamp(28px, 3vw, 32px);
+    font-weight: 500;
+  }
+
+  .type-h5 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .ds-two-column {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+  }
+
+  .paragraph-grid,
+  .button-system,
+  .spacing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .paragraph-grid article,
+  .button-system article,
+  .spacing-grid article,
+  .list-panel {
+    min-height: 220px;
+    padding: 28px;
+    border: 1px solid rgba(3, 8, 6, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.48);
+  }
+
+  .paragraph-grid h3,
+  .button-system h3,
+  .spacing-grid h3 {
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .paragraph-grid p {
+    margin-top: 24px;
+    color: var(--muted-dark);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .copy-regular {
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .copy-medium {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .copy-large {
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .list-panel ul {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list-panel li {
+    position: relative;
+    padding-left: 28px;
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .list-panel li::before {
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 14px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: var(--green);
+    content: "";
+  }
+
+  .button-system {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .button-system article {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+
+  .ds-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 24px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      opacity 220ms ease;
+  }
+
+  .ds-button::after {
+    content: "›";
+    display: inline-flex;
+    width: 8px;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+    transform: translateY(-1px);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ds-button:hover::after,
+  .ds-button.is-hover::after,
+  .ds-button.is-active::after {
+    transform: translate(3px, -1px);
+  }
+
+  .ds-button--main {
+    border-color: rgba(3, 8, 6, 0.32);
+    background: var(--green);
+    color: var(--dark);
+  }
+
+  .ds-button--main:hover,
+  .ds-button--main.is-hover {
+    background: #b1ffda;
+    border-color: rgba(3, 8, 6, 0.62);
+  }
+
+  .ds-button--main.is-active {
+    background: #7ef0b7;
+    border-color: rgba(3, 8, 6, 0.72);
+  }
+
+  .ds-button--secondary,
+  .ds-button--outlined {
+    border-color: rgba(3, 8, 6, 0.44);
+    background: transparent;
+    color: var(--dark);
+  }
+
+  .ds-button--secondary:hover,
+  .ds-button--secondary.is-hover,
+  .ds-button--outlined:hover {
+    border-color: var(--dark);
+    background: var(--dark);
+    color: var(--cream);
+  }
+
+  .ds-button--icon::before {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+    content: "";
+  }
+
+  .ds-button.is-disabled {
+    opacity: 0.38;
+    pointer-events: none;
+  }
+
+  .spacing-grid article {
+    min-height: 260px;
+  }
+
+  .spacing-card__bar {
+    width: 100%;
+    height: var(--space-size);
+    border-radius: 8px;
+    background:
+      linear-gradient(90deg, rgba(153, 255, 204, 0.65), rgba(153, 255, 204, 0.12));
+  }
+
+  .spacing-grid h3 {
+    margin-top: 24px;
+  }
+
+  .spacing-grid strong {
+    display: block;
+    margin-top: 10px;
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .spacing-grid p {
+    margin-top: 16px;
+    color: var(--muted-dark);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .spacing-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    margin-top: 40px;
+  }
+
+  .spacing-demo span {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    padding: 0 24px;
+    border: 1px dashed rgba(3, 8, 6, 0.24);
+    border-radius: 8px;
+    color: var(--muted-dark);
+    font-size: 14px;
+  }
+
+  @media (max-width: 980px) {
+    .ds-two-column,
+    .paragraph-grid,
+    .button-system,
+    .spacing-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ds-two-column {
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ds-hero {
+      padding: 92px 0 72px;
+    }
+
+    .ds-section {
+      padding: 72px 0;
+    }
+
+    .type-row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>

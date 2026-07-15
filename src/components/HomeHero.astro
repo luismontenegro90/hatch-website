@@ -1,0 +1,320 @@
+---
+import NavBar from "./NavBar.astro";
+import Button from "./Button.astro";
+
+const logos = [
+  { src: "/home-assets/connect.svg", alt: "Connect" },
+  { src: "/home-assets/fellow.svg", alt: "Fellow" },
+  { src: "/home-assets/loxo.svg", alt: "Loxo" },
+  { src: "/home-assets/stratapt.svg", alt: "Stratapt" },
+  { src: "/home-assets/connect.svg", alt: "Connect" },
+  { src: "/home-assets/fellow.svg", alt: "Fellow" },
+  { src: "/home-assets/loxo.svg", alt: "Loxo" },
+  { src: "/home-assets/stratapt.svg", alt: "Stratapt" },
+];
+---
+
+<section class="home-hero section-dark" aria-labelledby="home-hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <NavBar />
+
+  <div class="home-hero-inner">
+    <div class="hero-content">
+      <h1 id="home-hero-title" data-reveal>
+        <span class="hero-title-primary">Your video agency of record.</span>
+        <span class="hero-title-secondary">Every format. Every platform.</span>
+      </h1>
+
+      <p class="hero-subheading" data-reveal style="--reveal-delay: 120ms;">
+        Most marketing teams have a video program in their head that they can't fully produce.
+        Hatch gives you the production capacity and platform expertise to close that gap. One team,
+        every format, one monthly retainer.
+      </p>
+
+      <div class="hero-actions" data-reveal style="--reveal-delay: 220ms;">
+        <Button href="/contact-us" class="hero-button">Book a scoping call</Button>
+        <Button href="/our-work" variant="secondary" arrow={false} class="hero-button">See our work</Button>
+      </div>
+    </div>
+
+    <div class="video-frame">
+      <video class="hero-video" autoplay loop muted playsinline preload="metadata" aria-label="Hatch overview video">
+        <source src="/home-assets/home-hero-video.mp4" type="video/mp4" />
+        <source src="https://r2.vidzflow.com/v/aY1FrYkaTV_720p_1715391463.mp4" type="video/mp4" />
+      </video>
+      <button class="play-button" type="button" aria-label="Unmute Hatch overview video" aria-pressed="false">
+        <img src="/home-assets/icon.svg" alt="" />
+      </button>
+    </div>
+
+    <div class="trusted" data-reveal style="--reveal-delay: 420ms;">
+      <p>Trusted by</p>
+      <div class="trusted-logos" aria-label="Trusted by">
+        {logos.map((logo) => <img src={logo.src} alt={logo.alt} loading="lazy" />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-hero {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    padding-top: 88px;
+    background: var(--black);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 34%, rgba(153, 255, 204, 0.08), transparent 0 18%, transparent),
+      linear-gradient(rgba(2, 4, 3, 0.82), rgba(2, 4, 3, 0.9)),
+      url("/home-assets/home-hero-bg.avif") center / cover;
+    opacity: 0.95;
+  }
+
+  .home-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    width: min(calc(100% - var(--page-padding)), var(--container));
+    margin: 0 auto;
+    padding: 80px 0;
+  }
+
+  .hero-content {
+    display: grid;
+    justify-items: center;
+    max-width: 1040px;
+    text-align: center;
+  }
+
+  h1 {
+    display: block;
+    color: var(--cream);
+    font-family: var(--font-heading);
+    letter-spacing: -0.035em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .hero-title-primary,
+  .hero-title-secondary {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .hero-title-primary {
+    color: var(--green);
+    font-size: clamp(50px, 6.15vw, 80px);
+    font-weight: 700;
+    line-height: 0.98;
+  }
+
+  .hero-title-secondary {
+    margin-top: 6px;
+    color: var(--cream);
+    font-size: clamp(36px, 4.4vw, 64px);
+    font-weight: 500;
+    line-height: 1.06;
+  }
+
+  .hero-subheading {
+    max-width: 690px;
+    margin-top: 34px;
+    color: rgba(245, 242, 234, 0.92);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.25vw, 20px);
+    font-weight: 400;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 34px;
+  }
+
+  .hero-actions :global(.site-button.hero-button) {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .video-frame {
+    position: relative;
+    width: min(760px, 100%);
+    aspect-ratio: 883 / 453;
+    height: clamp(260px, 31.5vw, 390px);
+    margin-top: 58px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow:
+      0 36px 96px rgba(0, 0, 0, 0.36),
+      0 14px 36px rgba(0, 0, 0, 0.28);
+  }
+
+  .hero-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .play-button {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: block;
+    width: 74px;
+    height: 74px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: opacity 220ms ease;
+  }
+
+  .play-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .play-button:hover,
+  .play-button:focus-visible {
+    opacity: 0.9;
+  }
+
+  .play-button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 5px;
+  }
+
+  .trusted {
+    display: grid;
+    gap: 28px;
+    width: 100%;
+    margin-top: 54px;
+    justify-items: center;
+  }
+
+  .trusted p {
+    color: rgba(245, 242, 234, 0.78);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .trusted-logos {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .trusted-logos img {
+    width: auto;
+    max-width: 118px;
+    max-height: 26px;
+    object-fit: contain;
+    opacity: 0.96;
+  }
+
+  @media (max-width: 1100px) {
+    .home-hero {
+      padding-top: 78px;
+    }
+
+    .home-hero-inner {
+      padding-top: 52px;
+    }
+
+    .trusted-logos {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .home-hero-inner {
+      padding: 46px 0 54px;
+    }
+
+    .hero-title-primary {
+      font-size: clamp(42px, 12vw, 58px);
+    }
+
+    .hero-title-secondary {
+      font-size: clamp(30px, 8.8vw, 42px);
+    }
+
+    .hero-subheading {
+      margin-top: 26px;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      width: 100%;
+      margin-top: 30px;
+    }
+
+  .hero-actions :global(.site-button) {
+      width: 100%;
+    }
+
+    .video-frame {
+      margin-top: 42px;
+    }
+
+    .trusted {
+      margin-top: 42px;
+    }
+
+    .trusted-logos {
+      gap: 24px 34px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .hero-title-primary {
+      font-size: clamp(38px, 11.5vw, 48px);
+    }
+
+    .hero-title-secondary {
+      font-size: clamp(28px, 8vw, 36px);
+    }
+
+    .video-frame {
+      border-radius: 10px;
+    }
+  }
+</style>
+
+<script>
+  const videoFrame = document.querySelector<HTMLElement>('.video-frame');
+  const video = videoFrame?.querySelector<HTMLVideoElement>('.hero-video');
+  const soundButton = videoFrame?.querySelector<HTMLButtonElement>('.play-button');
+
+  if (video && soundButton) {
+    soundButton.addEventListener('click', () => {
+      video.muted = !video.muted;
+      soundButton.setAttribute('aria-pressed', String(!video.muted));
+      soundButton.setAttribute(
+        'aria-label',
+        video.muted ? 'Unmute Hatch overview video' : 'Mute Hatch overview video',
+      );
+    });
+  }
+</script>

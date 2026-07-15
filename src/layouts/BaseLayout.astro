@@ -1,0 +1,285 @@
+---
+import "../styles/reveal.css";
+import revealScriptUrl from "../scripts/reveal.js?url";
+
+const { title = "Hatch Pricing" } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <slot />
+    <script src={revealScriptUrl} defer></script>
+  </body>
+</html>
+
+<style is:global>
+  /* ----------------------------- */
+  /* Fonts */
+  /* ----------------------------- */
+
+  @font-face {
+    font-family: "Recoleta";
+    src: url("/fonts/recoleta/Recoleta-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Recoleta";
+    src: url("/fonts/recoleta/Recoleta-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Recoleta";
+    src: url("/fonts/recoleta/Recoleta-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Recoleta";
+    src: url("/fonts/recoleta/Recoleta-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Lota Grotesque Alt 2";
+    src: url("/fonts/lota-grotesque-alt-2/Los Andes - Lota Grotesque Alt 2 Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Lota Grotesque Alt 2";
+    src: url("/fonts/lota-grotesque-alt-2/Los Andes - Lota Grotesque Alt 2 Medium.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Lota Grotesque Alt 2";
+    src: url("/fonts/lota-grotesque-alt-2/Los Andes - Lota Grotesque Alt 2 Semi Bold.otf") format("opentype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Lota Grotesque Alt 2";
+    src: url("/fonts/lota-grotesque-alt-2/Los Andes - Lota Grotesque Alt 2 Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Lota Grotesque Alt 2";
+    src: url("/fonts/lota-grotesque-alt-2/Los Andes - Lota Grotesque Alt 2 Black.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ----------------------------- */
+  /* Design tokens */
+  /* ----------------------------- */
+
+  :root {
+    /* Colors */
+    --dark: #030806;
+    --black: #020403;
+    --panel: #071711;
+    --cream: #f5f2ea;
+    --green: #99ffcc;
+
+    --muted: #c8c5ba;
+    --muted-dark: #55534d;
+
+    --border-dark: rgba(255, 255, 255, 0.12);
+    --border-light: rgba(0, 0, 0, 0.1);
+
+    /* Typography */
+    --font-heading: "Recoleta", Georgia, serif;
+    --font-body: "Lota Grotesque Alt 2", Inter, system-ui, sans-serif;
+
+    /* Layout */
+    --container: 1280px;
+    --container-narrow: 980px;
+    --page-padding: 64px;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+    --space-32: 128px;
+    --space-40: 160px;
+
+    /* Radius */
+    --radius-pill: 999px;
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+  }
+
+  /* ----------------------------- */
+  /* Reset */
+  /* ----------------------------- */
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--dark);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--dark);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+  }
+
+  p,
+  a,
+  button,
+  li {
+    font-family: var(--font-body);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* ----------------------------- */
+  /* Global utilities */
+  /* ----------------------------- */
+
+  .container {
+    width: min(calc(100% - var(--page-padding)), var(--container));
+    margin-inline: auto;
+  }
+
+  .container-narrow {
+    width: min(calc(100% - var(--page-padding)), var(--container-narrow));
+    margin-inline: auto;
+  }
+
+  .section-dark {
+    background: var(--dark);
+    color: var(--cream);
+  }
+
+  .section-light {
+    background: var(--cream);
+    color: var(--dark);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: var(--green);
+  }
+
+  .eyebrow.dark {
+    color: #1c5f43;
+  }
+
+  .eyebrow.dark::before {
+    background: #1c5f43;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--green);
+    color: var(--dark);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .button::after {
+    content: "›";
+    font-size: 20px;
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 900px) {
+    :root {
+      --page-padding: 40px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    :root {
+      --page-padding: 32px;
+    }
+  }
+</style>

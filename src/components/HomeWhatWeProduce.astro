@@ -1,0 +1,556 @@
+---
+const platformIcons = [
+  { src: "/home-assets/what-we-produce-platform-facebook.svg", alt: "Facebook" },
+  { src: "/home-assets/what-we-produce-platform-x.svg", alt: "X" },
+  { src: "/home-assets/what-we-produce-platform-instagram.svg", alt: "Instagram" },
+  { src: "/home-assets/what-we-produce-platform-linkedin.svg", alt: "LinkedIn" },
+  { src: "/home-assets/what-we-produce-platform-youtube.svg", alt: "YouTube" },
+  { src: "/home-assets/what-we-produce-platform-threads.svg", alt: "Threads" },
+  { src: "/home-assets/what-we-produce-platform-tiktok.svg", alt: "TikTok" },
+  { src: "/home-assets/what-we-produce-platform-spotify.svg", alt: "Spotify" },
+  { src: "/home-assets/what-we-produce-platform-twitch.svg", alt: "Twitch" },
+  { src: "/home-assets/what-we-produce-platform-git.svg", alt: "Git" },
+];
+
+const produceRows = [
+  [
+    {
+      title: "Social video clips",
+      icon: "/home-assets/what-we-produce-card-social-video-clips.svg",
+      variant: "mint",
+    },
+    {
+      title: "Sizzle reels & event recaps",
+      icon: "/home-assets/what-we-produce-card-sizzle-reels-event-recaps.svg",
+      variant: "pink",
+    },
+    {
+      title: "Customer & exec testimonials",
+      icon: "/home-assets/what-we-produce-card-customer-exec-testimonials.svg",
+      variant: "peach",
+    },
+    {
+      title: "Product walkthrough videos",
+      icon: "/home-assets/what-we-produce-card-product-walkthrough-videos.svg",
+      variant: "blue",
+    },
+  ],
+  [
+    {
+      title: "Motion design and feature animations",
+      icon: "/home-assets/what-we-produce-card-motion-design-feature-animations.svg",
+      variant: "blue",
+    },
+    {
+      title: "Animated explainer videos",
+      icon: "/home-assets/what-we-produce-card-animated-explainer-videos.svg",
+      variant: "mint",
+    },
+    {
+      title: "Educational explainers",
+      icon: "/home-assets/what-we-produce-card-educational-explainers.svg",
+      variant: "peach",
+    },
+    {
+      title: "YouTube videos",
+      icon: "/home-assets/what-we-produce-card-youtube-videos.svg",
+      variant: "pink",
+    },
+  ],
+];
+
+const produceMarqueeRows = produceRows.map((row) => Array.from({ length: 5 }, () => row).flat());
+const hoverVideoSrc = "/home-assets/what-we-produce-hover-preview.mp4";
+---
+
+<section class="what-we-produce section-light" aria-labelledby="what-we-produce-title">
+  <div class="section-header">
+    <p class="section-tagline" data-reveal>
+      <span></span>
+      What we produce
+    </p>
+
+    <h2
+      id="what-we-produce-title"
+      class="format-heading"
+      data-reveal
+      style="--reveal-delay: 120ms;"
+    >
+      <span class="format-heading__bold">Every video format.</span><br class="desktop-break" />
+      <span class="format-heading__regular">Every platform. One team.</span>
+    </h2>
+
+    <p class="section-subheading" data-reveal style="--reveal-delay: 220ms;">
+      One Hatch retainer replaces every single-channel video vendor you would otherwise juggle,
+      delivered ready for every platform your audience is on.
+    </p>
+  </div>
+
+  <div class="produce-marquee" aria-label="Video formats" data-reveal style="--reveal-delay: 320ms;">
+    {
+      produceMarqueeRows.map((row, rowIndex) => (
+        <div class={`produce-track ${rowIndex === 1 ? "produce-track--reverse" : ""}`}>
+          <div class="produce-group">
+            {
+              row.map((card, index) => (
+                <article
+                  class={`produce-card produce-card--${card.variant}`}
+                  aria-hidden={rowIndex > 0 || index >= produceRows[rowIndex].length ? "true" : undefined}
+                  data-produce-card
+                  data-video-src={hoverVideoSrc}
+                >
+                  <video class="produce-card__video" muted playsinline loop preload="none" aria-hidden="true"></video>
+                  <img class="produce-card__icon" src={card.icon} alt="" aria-hidden="true" loading="lazy" />
+                  <h3>{card.title}</h3>
+                </article>
+              ))
+            }
+          </div>
+
+          <div class="produce-group" aria-hidden="true">
+            {
+              row.map((card) => (
+                <article class={`produce-card produce-card--${card.variant}`} data-produce-card data-video-src={hoverVideoSrc}>
+                  <video class="produce-card__video" muted playsinline loop preload="none" aria-hidden="true"></video>
+                  <img class="produce-card__icon" src={card.icon} alt="" aria-hidden="true" loading="lazy" />
+                  <h3>{card.title}</h3>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <section class="platform-ready" aria-label="Delivered platform-ready" data-reveal style="--reveal-delay: 420ms;">
+    <p>Delivered platform-ready, everywhere your audience is.</p>
+
+    <div class="platform-marquee" aria-label="Supported platforms">
+      <div class="platform-track">
+        {
+          [...platformIcons, ...platformIcons].map((icon) => (
+            <div class="platform-icon">
+              <img src={icon.src} alt={icon.alt} loading="lazy" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</section>
+
+<style>
+  .what-we-produce {
+    overflow: hidden;
+    padding: 120px 0;
+    background: var(--cream);
+    color: var(--dark);
+  }
+
+  .section-header {
+    display: grid;
+    justify-items: center;
+    width: min(calc(100% - var(--page-padding)), 780px);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted-dark);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .section-tagline span {
+    width: 16px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: var(--muted-dark);
+  }
+
+  .format-heading {
+    max-width: 980px;
+    margin-top: 24px;
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-align: center;
+    text-wrap: normal;
+  }
+
+  .format-heading__bold {
+    font-weight: 700;
+  }
+
+  .format-heading__regular {
+    font-weight: 500;
+  }
+
+  .desktop-break {
+    display: block;
+  }
+
+  .section-subheading {
+    max-width: 760px;
+    margin-top: 48px;
+    color: var(--muted-dark);
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .produce-marquee {
+    --produce-gap: 28px;
+    display: grid;
+    row-gap: 24px;
+    width: 100vw;
+    margin-top: 120px;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+  }
+
+  .produce-track {
+    display: flex;
+    width: max-content;
+    animation: produce-marquee 86.4s linear infinite;
+    will-change: transform;
+  }
+
+  .produce-track--reverse {
+    animation-name: produce-marquee-reverse;
+    animation-duration: 93.6s;
+    animation-delay: -18s;
+  }
+
+  .produce-group {
+    display: flex;
+    flex: 0 0 auto;
+    gap: var(--produce-gap);
+    padding-right: var(--produce-gap);
+  }
+
+  .produce-track:hover,
+  .produce-track:has(.produce-card:hover),
+  .produce-track:has(.produce-card:focus-within) {
+    animation-play-state: paused;
+  }
+
+  .produce-card {
+    position: relative;
+    display: grid;
+    flex: 0 0 400px;
+    width: 400px;
+    height: 300px;
+    padding: 32px 26px 26px;
+    align-content: space-between;
+    justify-items: start;
+    border: 1px solid #ff8bc8;
+    border-radius: 16px;
+    background: #f8d7e6;
+    text-align: left;
+    isolation: isolate;
+    overflow: hidden;
+    transition: color 300ms ease, border-color 300ms ease;
+  }
+
+  .produce-card__video {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .produce-card::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.26);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .produce-card--pink {
+    border-color: #ff8bc8;
+    background: #f8d7e6;
+  }
+
+  .produce-card--peach {
+    border-color: #edc89e;
+    background: #f8e7d3;
+  }
+
+  .produce-card--blue {
+    border-color: #b6d2ee;
+    background: #d3e5f6;
+  }
+
+  .produce-card--mint {
+    border-color: #9bf0c8;
+    background: #daf8e8;
+  }
+
+  .produce-card img {
+    width: 54px;
+    height: 54px;
+    filter: brightness(0) saturate(100%);
+    opacity: 0.84;
+    transition: filter 300ms ease, opacity 300ms ease;
+  }
+
+  .produce-card__icon,
+  .produce-card h3 {
+    position: relative;
+    z-index: 2;
+  }
+
+  .produce-card h3 {
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    transition: color 300ms ease;
+  }
+
+  .produce-card:hover,
+  .produce-card:focus-within {
+    color: #fff;
+  }
+
+  .produce-card:hover .produce-card__video,
+  .produce-card:focus-within .produce-card__video,
+  .produce-card:hover::after,
+  .produce-card:focus-within::after {
+    opacity: 1;
+  }
+
+  .produce-card:hover .produce-card__icon,
+  .produce-card:focus-within .produce-card__icon {
+    filter: brightness(0) saturate(100%) invert(1);
+    opacity: 1;
+  }
+
+  .produce-card:hover h3,
+  .produce-card:focus-within h3 {
+    color: #fff;
+  }
+
+  .platform-ready {
+    display: grid;
+    gap: 48px;
+    width: 100%;
+    margin-top: 112px;
+    text-align: center;
+  }
+
+  .platform-ready p {
+    color: var(--muted-dark);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .platform-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 12%,
+      #000 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 12%,
+      #000 88%,
+      transparent 100%
+    );
+  }
+
+  .platform-track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: clamp(56px, 8vw, 122px);
+    animation: platform-marquee 34s linear infinite;
+    will-change: transform;
+  }
+
+  .platform-icon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+    place-items: center;
+  }
+
+  .platform-icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    opacity: 0.72;
+  }
+
+  @keyframes platform-marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes produce-marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes produce-marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .what-we-produce {
+      padding: 88px 0 76px;
+    }
+
+    .format-heading {
+      margin-top: 28px;
+      font-size: clamp(42px, 12vw, 58px);
+      text-wrap: balance;
+    }
+
+    .desktop-break {
+      display: none;
+    }
+
+    .section-subheading {
+      margin-top: 34px;
+      font-size: 17px;
+    }
+
+    .produce-marquee {
+      --produce-gap: 20px;
+      row-gap: 14px;
+      margin-top: 120px;
+    }
+
+    .produce-card {
+      flex-basis: min(78vw, 400px);
+      width: min(78vw, 400px);
+      height: 300px;
+    }
+
+    .produce-track--reverse {
+      animation-delay: -20s;
+    }
+
+    .platform-ready {
+      gap: 28px;
+      margin-top: 78px;
+    }
+
+    .platform-marquee {
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0,
+        #000 20%,
+        #000 80%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0,
+        #000 20%,
+        #000 80%,
+        transparent 100%
+      );
+    }
+
+    .platform-track {
+      gap: 48px;
+      animation-duration: 28s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .platform-track,
+    .produce-track {
+      animation: none;
+      transform: none;
+    }
+
+    .produce-card__video,
+    .produce-card::after,
+    .produce-card img,
+    .produce-card h3 {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const produceCards = document.querySelectorAll<HTMLElement>("[data-produce-card]");
+
+  produceCards.forEach((card) => {
+    const video = card.querySelector<HTMLVideoElement>(".produce-card__video");
+    const source = card.dataset.videoSrc;
+
+    if (!video || !source) return;
+
+    const startPreview = () => {
+      if (!video.src) {
+        video.src = source;
+        video.load();
+      }
+
+      video.play().catch(() => undefined);
+    };
+
+    const stopPreview = () => {
+      video.pause();
+      if (video.readyState > 0) video.currentTime = 0;
+    };
+
+    card.addEventListener("pointerenter", startPreview);
+    card.addEventListener("pointerleave", stopPreview);
+    card.addEventListener("focusin", startPreview);
+    card.addEventListener("focusout", stopPreview);
+  });
+</script>

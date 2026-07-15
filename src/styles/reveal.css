@@ -1,0 +1,42 @@
+[data-reveal] {
+  --reveal-delay: 0ms;
+  --reveal-duration: 820ms;
+  --reveal-y: 18px;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y), 0);
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease) var(--reveal-delay),
+    transform var(--reveal-duration) var(--reveal-ease) var(--reveal-delay);
+  will-change: opacity, transform;
+}
+
+[data-reveal="fade"] {
+  --reveal-y: 0;
+}
+
+[data-reveal="scale-bg"] {
+  --reveal-duration: 1200ms;
+  --reveal-y: 0;
+  transform: scale(1.04);
+  transform-origin: center;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal="scale-bg"].is-visible {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal="scale-bg"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

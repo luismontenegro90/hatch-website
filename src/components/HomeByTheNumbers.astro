@@ -1,0 +1,184 @@
+---
+const stats = [
+  {
+    value: "150+",
+    label: "Hours of bandwidth saved, per client, monthly or annually",
+  },
+  {
+    value: "12M+",
+    label: "Audience and reach built across client video programs",
+  },
+  {
+    value: "2,400+",
+    label: "Videos delivered, total or annual",
+  },
+  {
+    value: "24h",
+    label: "Typical turnaround speed",
+  },
+];
+---
+
+<section class="by-numbers" aria-labelledby="by-numbers-title">
+  <div class="by-numbers__inner">
+    <header class="by-numbers__header">
+      <p class="by-numbers__eyebrow" data-reveal>
+        <span></span>
+        By the numbers
+      </p>
+
+      <h2 id="by-numbers-title" data-reveal style="--reveal-delay: 120ms;">
+        Built on real results.
+      </h2>
+    </header>
+
+    <div class="by-numbers__grid" data-reveal style="--reveal-delay: 220ms;">
+      {
+        stats.map((stat) => (
+          <article class="stat-card">
+            <strong>{stat.value}</strong>
+            <p>{stat.label}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .by-numbers {
+    padding: 118px 0 120px;
+    background: #f5f4f0;
+    color: var(--dark);
+  }
+
+  .by-numbers__inner {
+    width: min(calc(100% - var(--page-padding)), 1280px);
+    margin: 0 auto;
+  }
+
+  .by-numbers__header {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .by-numbers__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(3, 8, 6, 0.64);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .by-numbers__eyebrow span {
+    width: 16px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: rgba(3, 8, 6, 0.7);
+  }
+
+  .by-numbers h2 {
+    margin-top: 34px;
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: clamp(54px, 5.2vw, 76px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .by-numbers__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 128px;
+  }
+
+  .stat-card {
+    display: grid;
+    justify-items: center;
+    min-height: 236px;
+    padding: 48px 38px 38px;
+    text-align: center;
+  }
+
+  .stat-card + .stat-card {
+    border-left: 1px solid rgba(3, 8, 6, 0.14);
+  }
+
+  .stat-card strong {
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: clamp(58px, 5vw, 76px);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .stat-card p {
+    max-width: 260px;
+    margin-top: 38px;
+    color: rgba(3, 8, 6, 0.72);
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 920px) {
+    .by-numbers__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 88px;
+    }
+
+    .stat-card:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .stat-card:nth-child(n + 3) {
+      border-top: 1px solid rgba(3, 8, 6, 0.14);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .by-numbers {
+      padding: 84px 0 88px;
+    }
+
+    .by-numbers__inner {
+      width: min(calc(100% - 32px), 520px);
+    }
+
+    .by-numbers h2 {
+      font-size: clamp(42px, 12vw, 58px);
+    }
+
+    .by-numbers__grid {
+      grid-template-columns: 1fr;
+      margin-top: 64px;
+    }
+
+    .stat-card,
+    .stat-card + .stat-card,
+    .stat-card:nth-child(n + 3) {
+      min-height: auto;
+      padding: 36px 24px;
+      border-left: 0;
+      border-top: 1px solid rgba(3, 8, 6, 0.14);
+    }
+
+    .stat-card:first-child {
+      border-top: 0;
+    }
+
+    .stat-card p {
+      margin-top: 24px;
+    }
+  }
+</style>
